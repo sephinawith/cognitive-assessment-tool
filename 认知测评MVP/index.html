@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>轻量级认知测评 MVP</title>
+    <link rel="stylesheet" href="./css/styles.css" />
+  </head>
+  <body>
+    <div id="app">
+      <header class="app-header">
+        <div class="app-title">轻量级认知测评</div>
+        <div class="app-subtitle">离线运行 · 不填姓名 · 约 10 分钟</div>
+      </header>
+
+      <!-- 欢迎页 -->
+      <section class="screen" id="screen-welcome">
+        <h1 class="h1">先选年龄段</h1>
+        <p class="hint">孩子不用输入名字。家长/老师帮忙点一下就好。</p>
+        <div class="grid-3">
+          <button class="big-btn" data-age="A">
+            <div class="btn-title">6–8 岁</div>
+            <div class="btn-desc">更多提示 · 更慢节奏</div>
+          </button>
+          <button class="big-btn" data-age="B">
+            <div class="btn-title">9–11 岁</div>
+            <div class="btn-desc">标准节奏</div>
+          </button>
+          <button class="big-btn" data-age="C">
+            <div class="btn-title">12–14 岁</div>
+            <div class="btn-desc">更快节奏 · 更少提示</div>
+          </button>
+        </div>
+        <div class="row">
+          <button class="ghost-btn" id="btn-view-data">查看本机记录</button>
+          <button class="ghost-btn danger" id="btn-clear-data">清空本机记录</button>
+        </div>
+      </section>
+
+      <!-- 开始位置选择页 -->
+      <section class="screen hidden" id="screen-start-mode">
+        <h1 class="h1">从哪里开始？</h1>
+        <p class="hint">如果刚才误触或中途退出，可以从指定部分重新开始，之前已完成的部分会保留，不影响结果。</p>
+
+        <div class="card" style="margin-bottom: 14px;">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">
+            <div>
+              <div style="font-weight:900;font-size:16px;">当前进度</div>
+              <div id="draft-status" style="margin-top:6px;color:rgba(243,255,239,0.75);font-size:14px;"></div>
+            </div>
+            <button class="ghost-btn danger" id="btn-reset-draft">从头重来</button>
+          </div>
+        </div>
+
+        <div class="grid-3">
+          <button class="big-btn" id="btn-start-from-1">
+            <div class="btn-title">从头开始</div>
+            <div class="btn-desc">任务1 → 任务2 → 任务3</div>
+          </button>
+          <button class="big-btn" id="btn-start-from-2">
+            <div class="btn-title">从第二部分开始</div>
+            <div class="btn-desc">保留任务1，重做任务2、任务3</div>
+          </button>
+          <button class="big-btn" id="btn-start-from-3">
+            <div class="btn-title">从第三部分开始</div>
+            <div class="btn-desc">保留任务1、任务2，重做任务3</div>
+          </button>
+        </div>
+
+        <div class="row">
+          <button class="ghost-btn" id="btn-back-to-welcome">返回</button>
+        </div>
+      </section>
+
+      <!-- 说明页 -->
+      <section class="screen hidden" id="screen-instructions">
+        <h1 class="h1" id="inst-title">任务说明</h1>
+        <div class="card">
+          <div class="inst-hero" id="inst-hero" aria-hidden="true"></div>
+          <div class="inst-text" id="inst-text"></div>
+        </div>
+        <div class="row">
+          <button class="ghost-btn" id="btn-back">返回</button>
+          <button class="primary-btn" id="btn-start-task">开始</button>
+        </div>
+      </section>
+
+      <!-- 任务页 -->
+      <section class="screen hidden" id="screen-task">
+        <div class="task-topbar">
+          <div class="task-progress">
+            <div class="progress-label" id="progress-label">进度</div>
+            <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+          </div>
+          <button class="ghost-btn danger" id="btn-exit">退出</button>
+        </div>
+        <div class="task-stage" id="task-stage"></div>
+        <div class="task-footer">
+          <div class="footer-hint" id="footer-hint"></div>
+        </div>
+      </section>
+
+      <!-- 结果页 -->
+      <section class="screen hidden" id="screen-results">
+        <h1 class="h1">测评结果</h1>
+        <div class="card kid-card" id="kid-card"></div>
+        <div class="card parent-card" id="parent-card"></div>
+
+        <div class="row wrap">
+          <button class="primary-btn" id="btn-download-json">下载 JSON</button>
+          <button class="primary-btn" id="btn-download-csv">下载 CSV</button>
+          <button class="ghost-btn" id="btn-new-session">再测一次</button>
+        </div>
+      </section>
+
+      <!-- 数据弹窗 -->
+      <dialog id="data-dialog">
+        <div class="dialog-title">本机已保存的测评记录</div>
+        <div class="dialog-body">
+          <div id="data-list" class="data-list"></div>
+        </div>
+        <div class="dialog-actions">
+          <button class="primary-btn" id="btn-close-dialog">关闭</button>
+        </div>
+      </dialog>
+    </div>
+
+    <script src="./js/ui.js"></script>
+    <script src="./js/storage.js"></script>
+    <script src="./js/scoring.js"></script>
+    <script src="./js/tasks/attention.js"></script>
+    <script src="./js/tasks/thinking.js"></script>
+    <script src="./js/tasks/sensory.js"></script>
+    <script src="./js/main.js"></script>
+  </body>
+</html>
